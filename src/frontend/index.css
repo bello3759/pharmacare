@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* === PharmaCare Green & White Theme === */
+    /* Background: Clean white */
+    --background: 0.99 0 0;
+    --foreground: 0.18 0.025 160;
+
+    /* Cards: Slightly warm white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.025 160;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.025 160;
+
+    /* Primary: Rich pharmacy green */
+    --primary: 0.48 0.165 155;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary: Light green tint */
+    --secondary: 0.95 0.03 155;
+    --secondary-foreground: 0.35 0.12 155;
+
+    /* Muted: Soft gray-green */
+    --muted: 0.96 0.015 155;
+    --muted-foreground: 0.52 0.04 155;
+
+    /* Accent: Fresh green highlight */
+    --accent: 0.93 0.06 155;
+    --accent-foreground: 0.32 0.12 155;
+
+    /* Destructive: Red for alerts */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border & Input */
+    --border: 0.90 0.025 155;
+    --input: 0.90 0.025 155;
+    --ring: 0.48 0.165 155;
+
+    /* Charts */
+    --chart-1: 0.48 0.165 155;
+    --chart-2: 0.62 0.145 175;
+    --chart-3: 0.78 0.12 130;
+    --chart-4: 0.65 0.18 45;
+    --chart-5: 0.58 0.22 27;
+
+    /* Sidebar: Deep pharmacy green */
+    --sidebar: 0.26 0.085 155;
+    --sidebar-foreground: 0.95 0.02 155;
+    --sidebar-primary: 0.72 0.18 155;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.32 0.095 155;
+    --sidebar-accent-foreground: 0.92 0.03 155;
+    --sidebar-border: 0.32 0.08 155;
+    --sidebar-ring: 0.52 0.16 155;
+
+    /* Semantic colors */
+    --success: 0.55 0.16 155;
+    --success-foreground: 0.99 0 0;
+    --warning: 0.72 0.18 75;
+    --warning-foreground: 0.18 0.05 75;
+    --danger: 0.60 0.22 27;
+    --danger-foreground: 0.99 0 0;
+  }
+
+  .dark {
+    --background: 0.14 0.025 155;
+    --foreground: 0.95 0.02 155;
+    --card: 0.18 0.03 155;
+    --card-foreground: 0.95 0.02 155;
+    --popover: 0.20 0.03 155;
+    --popover-foreground: 0.95 0.02 155;
+    --primary: 0.72 0.18 155;
+    --primary-foreground: 0.14 0.025 155;
+    --secondary: 0.22 0.04 155;
+    --secondary-foreground: 0.85 0.04 155;
+    --muted: 0.22 0.035 155;
+    --muted-foreground: 0.62 0.06 155;
+    --accent: 0.25 0.05 155;
+    --accent-foreground: 0.90 0.04 155;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.14 0.025 155;
+    --border: 0.28 0.04 155;
+    --input: 0.28 0.04 155;
+    --ring: 0.72 0.18 155;
+    --chart-1: 0.72 0.18 155;
+    --chart-2: 0.65 0.15 175;
+    --chart-3: 0.82 0.14 130;
+    --chart-4: 0.70 0.20 45;
+    --chart-5: 0.65 0.24 27;
+    --sidebar: 0.12 0.02 155;
+    --sidebar-foreground: 0.92 0.03 155;
+    --sidebar-primary: 0.72 0.18 155;
+    --sidebar-primary-foreground: 0.14 0.025 155;
+    --sidebar-accent: 0.18 0.03 155;
+    --sidebar-accent-foreground: 0.85 0.04 155;
+    --sidebar-border: 0.20 0.03 155;
+    --sidebar-ring: 0.52 0.14 155;
+    --success: 0.68 0.18 155;
+    --success-foreground: 0.14 0.025 155;
+    --warning: 0.78 0.20 75;
+    --warning-foreground: 0.14 0.025 155;
+    --danger: 0.65 0.24 27;
+    --danger-foreground: 0.14 0.025 155;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cabinet Grotesk', 'Figtree', 'Outfit', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Print styles for receipts */
+@media print {
+  body > * {
+    display: none !important;
+  }
+  .print-receipt {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: white;
+    color: black;
+    padding: 20px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--primary) / 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--primary) / 0.7);
+}
+
+/* Sidebar active state */
+.sidebar-link-active {
+  background-color: oklch(var(--sidebar-accent));
+  color: oklch(var(--sidebar-primary));
+}
+
+/* Status badges */
+.badge-expired {
+  background-color: oklch(0.95 0.05 27);
+  color: oklch(0.55 0.22 27);
+  border: 1px solid oklch(0.85 0.12 27);
+}
+.badge-expiring-soon {
+  background-color: oklch(0.96 0.06 75);
+  color: oklch(0.52 0.18 75);
+  border: 1px solid oklch(0.88 0.12 75);
+}
+.badge-low-stock {
+  background-color: oklch(0.96 0.05 45);
+  color: oklch(0.55 0.18 45);
+  border: 1px solid oklch(0.88 0.10 45);
+}
+
+/* Row highlights */
+.row-expired {
+  background-color: oklch(0.97 0.03 27) !important;
+}
+.row-expiring-soon {
+  background-color: oklch(0.97 0.04 75) !important;
+}
+.row-low-stock {
+  background-color: oklch(0.97 0.04 45) !important;
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Number inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
